@@ -5,8 +5,7 @@
 // (mocked here) and passes it down into whichever screen is active.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { StatusBar, TouchableWithoutFeedback } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StatusBar, TouchableWithoutFeedback, SafeAreaView } from 'react-native';
 import { io } from 'socket.io-client';
 import DriverDashboardScreen from './screens/DriverDashboardScreen';
 import SmartHudDashboard from './screens/SmartHudDashboard';
@@ -17,8 +16,6 @@ import { startCrashDetection, stopCrashDetection } from './services/crashDetecti
 import { sendEmergencySms } from './services/smsFallback';
 import { colors } from './theme';
 import AppLogo from './components/AppLogo';
-   // ...
-   <AppLogo size={80} />
 
 // Replace with your laptop's local IP when testing on a real device —
 // "localhost" on a phone means the phone itself, not your computer.
