@@ -17,16 +17,24 @@ export default function DriverDashboardScreen({
   onOpenHud,
   onVoiceCommand,
   onSos,
+  onViewSurgeMap,
+  onLogout,
 }) {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      <View style={styles.headerRow}>
+        <Text style={styles.headerTitle}>Ride Ride</Text>
+        <TouchableOpacity onPress={onLogout}>
+          <Text style={styles.logoutLink}>Log out</Text>
+        </TouchableOpacity>
+      </View>
       <StatusBanner isOnline={isOnline} onToggle={onToggleOnline} />
       <EarningsCard
         shiftEarnings={shiftEarnings}
         trips={tripsCompleted}
         onlineDurationMinutes={onlineDurationMinutes}
       />
-      <SurgePreviewCard zones={nearbySurgeZones} />
+      <SurgePreviewCard zones={nearbySurgeZones} onViewMap={onViewSurgeMap} />
       <QuickActionsRow onVoiceCommand={onVoiceCommand} onOpenHud={onOpenHud} onSos={onSos} />
     </ScrollView>
   );
@@ -104,10 +112,15 @@ function MiniStat({ label, value }) {
   );
 }
 
-function SurgePreviewCard({ zones }) {
+function SurgePreviewCard({ zones, onViewMap }) {
   return (
     <View style={styles.card}>
-      <Text style={styles.label}>⚡ PREDICTED SURGE — NEXT 20 MIN</Text>
+      <View style={styles.surgeCardHeader}>
+        <Text style={styles.label}>⚡ PREDICTED SURGE — NEXT 20 MIN</Text>
+        <TouchableOpacity onPress={onViewMap}>
+          <Text style={styles.viewMapLink}>View map</Text>
+        </TouchableOpacity>
+      </View>
       {zones.length === 0 ? (
         <Text style={styles.mutedText}>No significant surge predicted nearby.</Text>
       ) : (
@@ -158,6 +171,14 @@ function QuickActionsRow({ onVoiceCommand, onOpenHud, onSos }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.black },
   content: { padding: 16 },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  headerTitle: { color: colors.gold, fontSize: 16, fontWeight: '800', letterSpacing: 0.4 },
+  logoutLink: { color: colors.textSecondary, fontSize: 13 },
   card: {
     backgroundColor: colors.surfaceRaised,
     borderRadius: 16,
@@ -176,6 +197,13 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     marginBottom: 6,
   },
+  surgeCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  viewMapLink: { color: colors.gold, fontSize: 12, fontWeight: '700' },
   earningsValue: { color: colors.gold, fontSize: 44, fontWeight: '800' },
   miniStatValue: { color: colors.textPrimary, fontSize: 16, fontWeight: '700' },
   miniStatLabel: { color: colors.textSecondary, fontSize: 11 },
